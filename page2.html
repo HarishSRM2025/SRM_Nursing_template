@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SRM Trichy College of Nursing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ═══════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════ */
+:root {
+  --clr-primary:        #5B2D8E;
+  --clr-primary-dark:   #3D1A6B;
+  --clr-primary-light:  #7B4DB8;
+  --clr-teal:           #1D7A78;
+  --clr-teal-dark:      #135655;
+  --clr-teal-light:     #2BA8A5;
+  --clr-gold:           #C9A84C;
+  --clr-gold-light:     #E8C96A;
+  --clr-white:          #FFFFFF;
+  --clr-off-white:      #F8F5FF;
+  --clr-light-gray:     #F2EEF9;
+  --clr-text-dark:      #1A1230;
+  --clr-text-mid:       #4A3D6B;
+  --clr-text-muted:     #7A6A9A;
+  --clr-border:         #E0D6F5;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   24px;
+  --radius-xl:   40px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 12px rgba(91,45,142,0.10);
+  --shadow-md: 0 8px 32px rgba(91,45,142,0.15);
+  --shadow-lg: 0 20px 60px rgba(91,45,142,0.20);
+  --shadow-xl: 0 32px 80px rgba(91,45,142,0.25);
+
+  --transition: all 0.32s cubic-bezier(0.4,0,0.2,1);
+  --topbar-h: 40px;
+  --nav-h:    72px;
+  --total-h:  112px;
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--font-body);color:var(--clr-text-dark);background:var(--clr-white);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;object-fit:cover;}
+button{cursor:pointer;border:none;outline:none;font-family:var(--font-body);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--clr-light-gray);}
+::-webkit-scrollbar-thumb{background:var(--clr-primary-light);border-radius:99px;}
+
+/* ═══════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+.section-tag{display:inline-flex;align-items:center;gap:7px;font-size:0.72rem;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--clr-teal);background:rgba(29,122,120,0.09);padding:6px 14px;border-radius:var(--radius-full);margin-bottom:14px;border:1px solid rgba(29,122,120,0.16);}
+.section-tag i{font-size:0.68rem;}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3.8vw,2.75rem);font-weight:700;color:var(--clr-primary-dark);line-height:1.18;margin-bottom:14px;}
+.section-sub{font-size:0.97rem;color:var(--clr-text-muted);line-height:1.75;max-width:560px;}
+.divider{width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--clr-primary),var(--clr-teal));margin:14px 0 26px;}
+.divider-center{margin-left:auto;margin-right:auto;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:var(--radius-md);font-size:0.88rem;font-weight:600;transition:var(--transition);white-space:nowrap;}
+.btn-primary{background:var(--clr-primary);color:#fff;box-shadow:0 4px 20px rgba(91,45,142,0.32);}
+.btn-primary:hover{background:var(--clr-primary-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,45,142,0.44);}
+.btn-teal{background:var(--clr-teal);color:#fff;box-shadow:0 4px 18px rgba(29,122,120,0.28);}
+.btn-teal:hover{background:var(--clr-teal-dark);transform:translateY(-2px);}
+.btn-gold{background:linear-gradient(135deg,var(--clr-gold),var(--clr-gold-light));color:var(--clr-primary-dark);font-weight:700;box-shadow:0 4px 20px rgba(201,168,76,0.38);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.50);}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.55);}
+.btn-outline-white:hover{background:rgba(255,255,255,0.13);transform:translateY(-2px);}
+
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════ */
+#topbar{
+  height:var(--topbar-h);background:var(--clr-primary-dark);
+  display:flex;align-items:center;
+  position:fixed;top:0;left:0;right:0;z-index:1100;
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:22px;}
+.topbar-item{display:flex;align-items:center;gap:6px;font-size:0.71rem;color:rgba(255,255,255,0.78);font-weight:500;}
+.topbar-item i{color:var(--clr-gold-light);font-size:0.67rem;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.topbar-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:var(--radius-full);font-size:0.67rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;}
+.topbar-badge.accred{background:var(--clr-gold);color:var(--clr-primary-dark);}
+.topbar-badge.open{background:rgba(43,168,165,0.22);color:var(--clr-teal-light);border:1px solid rgba(43,168,165,0.38);}
+.topbar-socials{display:flex;align-items:center;gap:7px;margin-left:6px;}
+.topbar-social{width:24px;height:24px;border-radius:var(--radius-xs);background:rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.68);font-size:0.68rem;transition:var(--transition);}
+.topbar-social:hover{background:var(--clr-teal);color:#fff;}
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+#navbar{
+  position:fixed;top:var(--topbar-h);left:0;right:0;z-index:1000;
+  height:var(--nav-h);background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(18px);border-bottom:1.5px solid var(--clr-border);
+  transition:var(--transition);
+}
+#navbar.scrolled{box-shadow:var(--shadow-md);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-icon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.15rem;flex-shrink:0;}
+.nav-logo-text strong{display:block;font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--clr-primary);line-height:1.1;}
+.nav-logo-text span{font-size:0.63rem;color:var(--clr-teal);letter-spacing:0.10em;text-transform:uppercase;font-weight:700;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links>li{position:relative;}
+.nav-links>li>a{display:flex;align-items:center;gap:5px;padding:8px 11px;border-radius:var(--radius-sm);font-size:0.82rem;font-weight:500;color:var(--clr-text-mid);transition:var(--transition);}
+.nav-links>li>a i.nav-ico{font-size:0.78rem;color:var(--clr-teal);}
+.nav-links>li>a:hover,.nav-links>li>a.active{background:var(--clr-light-gray);color:var(--clr-primary);}
+.nav-links>li>a i.arrow{font-size:0.52rem;opacity:0.45;margin-left:1px;}
+.dropdown{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--clr-border);opacity:0;pointer-events:none;transform:translateY(10px);transition:var(--transition);z-index:200;padding:8px;}
+.nav-links>li:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--radius-sm);font-size:0.82rem;color:var(--clr-text-mid);transition:var(--transition);}
+.dropdown a:hover{background:var(--clr-light-gray);color:var(--clr-primary);}
+.dropdown a i{color:var(--clr-teal);width:15px;font-size:0.76rem;}
+.nav-cta{display:flex;align-items:center;gap:10px;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--clr-primary);border-radius:99px;transition:var(--transition);}
+.mobile-menu{display:none;position:fixed;top:calc(var(--topbar-h) + var(--nav-h));left:0;right:0;bottom:0;background:#fff;z-index:990;overflow-y:auto;padding:20px;flex-direction:column;gap:4px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{padding:12px 16px;border-radius:var(--radius-sm);font-size:0.94rem;font-weight:500;color:var(--clr-text-mid);border-bottom:1px solid var(--clr-border);transition:var(--transition);}
+.mobile-menu a:hover{background:var(--clr-light-gray);color:var(--clr-primary);}
+
+/* ═══════════════════════════════════════
+   HERO — real image background
+═══════════════════════════════════════ */
+#hero{position:relative;min-height:100vh;padding-top:var(--total-h);display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1600&q=80');background-size:cover;background-position:center top;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,rgba(61,26,107,0.93) 0%,rgba(91,45,142,0.82) 42%,rgba(29,122,120,0.62) 100%);}
+.hero-content{position:relative;z-index:2;width:100%;padding:72px 0 56px;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+
+/* Left */
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.13);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.22);color:var(--clr-gold-light);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:6px 15px;border-radius:var(--radius-full);margin-bottom:22px;animation:fadeUp 0.6s ease both;}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;color:#fff;line-height:1.08;margin-bottom:18px;animation:fadeUp 0.7s ease 0.1s both;}
+.hero-title em{color:var(--clr-gold-light);font-style:normal;}
+.hero-desc{font-size:1.02rem;color:rgba(255,255,255,0.82);line-height:1.78;margin-bottom:34px;animation:fadeUp 0.7s ease 0.2s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-stats{display:flex;margin-top:42px;animation:fadeUp 0.7s ease 0.4s both;background:rgba(255,255,255,0.09);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.16);border-radius:var(--radius-md);overflow:hidden;}
+.hero-stat{flex:1;padding:16px 14px;text-align:center;border-right:1px solid rgba(255,255,255,0.14);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat strong{display:block;font-family:var(--font-display);font-size:1.65rem;font-weight:900;color:var(--clr-gold-light);}
+.hero-stat span{font-size:0.66rem;color:rgba(255,255,255,0.62);text-transform:uppercase;letter-spacing:0.09em;}
+
+/* Right card */
+.hero-right{animation:fadeRight 0.9s ease 0.25s both;}
+.hero-card-wrap{position:relative;}
+.hero-facility-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.20);border-radius:var(--radius-lg);padding:30px;}
+.hfc-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.hfc-head-icon{font-size:1.55rem;color:var(--clr-gold-light);}
+.hfc-head h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:#fff;}
+.hfc-sub{font-size:0.84rem;color:rgba(255,255,255,0.72);line-height:1.6;margin-bottom:20px;}
+.hfc-list{display:flex;flex-direction:column;gap:9px;}
+.hfc-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.09);border-radius:var(--radius-sm);padding:11px 14px;border:1px solid rgba(255,255,255,0.10);}
+.hfc-item-icon{width:34px;height:34px;border-radius:var(--radius-sm);flex-shrink:0;background:linear-gradient(135deg,var(--clr-gold),var(--clr-gold-light));display:flex;align-items:center;justify-content:center;color:var(--clr-primary-dark);font-size:0.88rem;}
+.hfc-item-text{font-size:0.84rem;font-weight:500;color:#fff;}
+.hero-float-card{position:absolute;background:#fff;border-radius:var(--radius-md);padding:12px 17px;box-shadow:var(--shadow-lg);}
+.hero-float-card.fc-top{top:-20px;right:-16px;z-index: 1;}
+.hero-float-card.fc-bot{bottom:-60px;left:-16px;}
+.hfc-fl-ico{font-size:1.05rem;margin-bottom:3px;}
+.hfc-fl-label{font-size:0.63rem;color:var(--clr-text-muted);text-transform:uppercase;letter-spacing:0.08em;}
+.hfc-fl-val{font-family:var(--font-display);font-size:0.92rem;font-weight:700;color:var(--clr-primary-dark);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+.marquee-bar{background:var(--clr-primary-dark);padding:13px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;animation:marquee 28s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-item{display:flex;align-items:center;gap:9px;font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.82);flex-shrink:0;}
+.marquee-item i{color:var(--clr-gold-light);font-size:0.72rem;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ═══════════════════════════════════════
+   FEATURES
+═══════════════════════════════════════ */
+#features{padding:96px 0;background:var(--clr-off-white);}
+.features-header{text-align:center;margin-bottom:52px;}
+.features-header .divider,.features-header .section-sub{margin-left:auto;margin-right:auto;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.feature-card{background:#fff;border-radius:var(--radius-lg);padding:32px 26px;border:1px solid var(--clr-border);transition:var(--transition);position:relative;overflow:hidden;cursor:default;}
+.feature-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));opacity:0;transition:var(--transition);}
+.feature-card:hover::before{opacity:1;}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.feature-card:hover .fc-icon{background:rgba(255,255,255,0.18);color:#fff;}
+.feature-card:hover .fc-title,.feature-card:hover .fc-link{color:#fff;}
+.feature-card:hover .fc-desc{color:rgba(255,255,255,0.78);}
+.feature-card:hover .fc-link{color:var(--clr-gold-light);}
+.feature-card>*{position:relative;z-index:1;}
+.fc-icon{width:56px;height:56px;border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(91,45,142,0.09),rgba(29,122,120,0.09));display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--clr-primary);margin-bottom:20px;transition:var(--transition);}
+.fc-title{font-family:var(--font-display);font-size:1.08rem;font-weight:700;color:var(--clr-primary-dark);margin-bottom:9px;transition:var(--transition);}
+.fc-desc{font-size:0.86rem;color:var(--clr-text-muted);line-height:1.72;margin-bottom:17px;transition:var(--transition);}
+.fc-link{display:inline-flex;align-items:center;gap:6px;font-size:0.81rem;font-weight:700;color:var(--clr-teal);transition:var(--transition);}
+.fc-link i{font-size:0.7rem;}
+
+/* ═══════════════════════════════════════
+   EVENTS — real images
+═══════════════════════════════════════ */
+#events{padding:96px 0;background:#fff;}
+.events-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;flex-wrap:wrap;gap:18px;}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.event-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--clr-border);transition:var(--transition);background:#fff;}
+.event-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.event-img{aspect-ratio:16/9;overflow:hidden;position:relative;}
+.event-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.event-card:hover .event-img img{transform:scale(1.06);}
+.event-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,26,107,0.52) 0%,transparent 55%);}
+.event-tag-label{position:absolute;top:12px;left:12px;background:var(--clr-gold);color:var(--clr-primary-dark);font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;padding:4px 11px;border-radius:var(--radius-full);}
+.event-body{padding:22px;}
+.event-date{display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--clr-teal);font-weight:600;margin-bottom:8px;}
+.event-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--clr-primary-dark);margin-bottom:8px;line-height:1.35;}
+.event-desc{font-size:0.83rem;color:var(--clr-text-muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════
+   ABOUT / VISION  ── FULLY FIXED
+═══════════════════════════════════════ */
+#about{padding:96px 0;background:var(--clr-off-white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+
+/* Left: vision card */
+.about-visual{position:relative;padding-bottom:56px;}
+.about-vision-card{
+  background:linear-gradient(140deg,var(--clr-primary-dark) 0%,var(--clr-primary) 55%,var(--clr-teal) 100%);
+  border-radius:var(--radius-xl);padding:44px 40px;color:#fff;
+  position:relative;overflow:hidden;
+}
+.about-vision-card::after{
+  content:'\f0f1';font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;bottom:-30px;right:-16px;font-size:11rem;
+  color:rgba(255,255,255,0.05);pointer-events:none;
+}
+.avc-label{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.14);border-radius:var(--radius-full);
+  padding:5px 14px;font-size:0.70rem;font-weight:700;letter-spacing:0.10em;
+  text-transform:uppercase;color:var(--clr-gold-light);margin-bottom:16px;
+  border:1px solid rgba(255,255,255,0.18);
+}
+.avc-title{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.25;}
+/* KEY FIX: text is now always white & fully visible */
+.avc-text{font-size:0.91rem;color:rgba(255,255,255,0.90);line-height:1.82;margin-bottom:16px;}
+.avc-text:last-child{margin-bottom:0;}
+
+/* overlapping stats card */
+.about-stats-card{
+  position:absolute;bottom:-75px;right:-30px;
+  background:#fff;border-radius:var(--radius-md);
+  padding:20px 22px;box-shadow:var(--shadow-xl);
+  min-width:205px;border:1px solid var(--clr-border);
+}
+.asc-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--clr-border);}
+.asc-row:last-child{border-bottom:none;padding-bottom:0;}
+.asc-row:first-child{padding-top:0;}
+.asc-ico{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0;}
+.asc-ico.purple{background:rgba(91,45,142,0.10);color:var(--clr-primary);}
+.asc-ico.teal{background:rgba(29,122,120,0.10);color:var(--clr-teal);}
+.asc-ico.gold{background:rgba(201,168,76,0.12);color:var(--clr-gold);}
+.asc-text strong{display:block;font-size:0.93rem;font-weight:700;color:var(--clr-primary-dark);}
+.asc-text span{font-size:0.72rem;color:var(--clr-text-muted);}
+
+/* Right content */
+.about-content{padding-top:6px;}
+.about-pillars{display:flex;flex-direction:column;gap:18px;margin-bottom:28px;}
+.about-pillar{display:flex;gap:15px;align-items:flex-start;}
+.ap-icon{width:44px;height:44px;border-radius:var(--radius-sm);flex-shrink:0;background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.98rem;}
+.ap-body strong{display:block;font-weight:600;color:var(--clr-primary-dark);margin-bottom:4px;font-size:0.94rem;}
+.ap-body span{font-size:0.85rem;color:var(--clr-text-muted);line-height:1.65;}
+.about-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+/* ═══════════════════════════════════════
+   DEPARTMENTS
+═══════════════════════════════════════ */
+#departments{padding:96px 0;background:#fff;}
+.dept-header{text-align:center;margin-bottom:50px;}
+.dept-header .divider{margin:14px auto 26px;}
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.dept-card{background:var(--clr-off-white);border-radius:var(--radius-md);padding:28px 20px;text-align:center;border:1px solid var(--clr-border);transition:var(--transition);cursor:default;}
+.dept-card:hover{background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.dept-card:hover .dept-icon{background:rgba(255,255,255,0.18);color:#fff;}
+.dept-card:hover .dept-name,.dept-card:hover .dept-count{color:#fff;}
+.dept-icon{width:54px;height:54px;border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(91,45,142,0.09),rgba(29,122,120,0.09));display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(--clr-primary);margin:0 auto 14px;transition:var(--transition);}
+.dept-name{font-family:var(--font-display);font-size:0.91rem;font-weight:700;color:var(--clr-primary-dark);margin-bottom:5px;transition:var(--transition);}
+.dept-count{font-size:0.73rem;color:var(--clr-text-muted);transition:var(--transition);}
+
+/* ═══════════════════════════════════════
+   CAMPUS LIFE — dummy images
+═══════════════════════════════════════ */
+#campus{padding:96px 0;background:var(--clr-off-white);}
+.campus-header{text-align:center;margin-bottom:46px;}
+.campus-header .divider{margin:14px auto 26px;}
+.campus-grid{
+  display:grid;
+  grid-template-columns:1.45fr 1fr 1fr;
+  grid-template-rows:220px 220px;
+  gap:16px;
+}
+.campus-img{border-radius:var(--radius-md);overflow:hidden;position:relative;cursor:pointer;}
+.campus-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.campus-img:hover img{transform:scale(1.07);}
+.campus-img.big{grid-row:1/3;}
+.campus-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,26,107,0.65) 0%,transparent 50%);opacity:0;transition:var(--transition);display:flex;align-items:flex-end;padding:16px;}
+.campus-img:hover .campus-img-overlay{opacity:1;}
+.campus-img-label{color:#fff;font-weight:600;font-size:0.86rem;display:flex;align-items:center;gap:7px;}
+.campus-img-label i{color:var(--clr-gold-light);}
+
+/* ═══════════════════════════════════════
+   CTA
+═══════════════════════════════════════ */
+#cta-banner{padding:80px 0;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--clr-primary-dark) 0%,var(--clr-primary) 50%,var(--clr-teal) 100%);}
+#cta-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.cta-inner{text-align:center;position:relative;z-index:1;}
+.cta-inner h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:14px;}
+.cta-inner p{color:rgba(255,255,255,0.80);font-size:1.02rem;max-width:540px;margin:0 auto 34px;line-height:1.75;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* ═══════════════════════════════════════
+   INSTITUTIONS
+═══════════════════════════════════════ */
+#institutions{padding:72px 0;background:#fff;}
+.inst-header{text-align:center;margin-bottom:42px;}
+.inst-header .divider{margin:14px auto 26px;}
+.inst-grid{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.inst-card{background:var(--clr-off-white);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:26px 34px;display:flex;align-items:center;gap:14px;transition:var(--transition);min-width:195px;}
+.inst-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);border-color:var(--clr-primary-light);}
+.inst-ico{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0;}
+.inst-name{font-family:var(--font-display);font-size:0.94rem;font-weight:700;color:var(--clr-primary-dark);}
+.inst-sub{font-size:0.73rem;color:var(--clr-text-muted);}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact{padding:96px 0;background:var(--clr-off-white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;}
+.contact-info .divider{margin:0 0 22px;}
+.contact-info>p{color:var(--clr-text-muted);line-height:1.75;margin-bottom:28px;font-size:0.92rem;}
+.contact-items{display:flex;flex-direction:column;gap:17px;}
+.contact-item{display:flex;gap:14px;align-items:flex-start;}
+.ci-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--clr-primary),var(--clr-teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.92rem;flex-shrink:0;}
+.ci-body strong{display:block;font-weight:600;color:var(--clr-primary-dark);margin-bottom:2px;font-size:0.88rem;}
+.ci-body span{font-size:0.83rem;color:var(--clr-text-muted);line-height:1.6;}
+.contact-form{background:#fff;border-radius:var(--radius-xl);padding:38px;box-shadow:var(--shadow-sm);border:1px solid var(--clr-border);}
+.contact-form h3{font-family:var(--font-display);font-size:1.32rem;font-weight:700;color:var(--clr-primary-dark);margin-bottom:24px;display:flex;align-items:center;gap:9px;}
+.contact-form h3 i{color:var(--clr-teal);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
+.form-group label{font-size:0.78rem;font-weight:600;color:var(--clr-text-mid);display:flex;align-items:center;gap:5px;}
+.form-group label i{color:var(--clr-teal);font-size:0.70rem;}
+.form-group input,.form-group select,.form-group textarea{padding:11px 14px;border:1.5px solid var(--clr-border);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:0.87rem;color:var(--clr-text-dark);background:#fff;transition:var(--transition);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--clr-primary);box-shadow:0 0 0 3px rgba(91,45,142,0.09);}
+.form-group textarea{resize:vertical;min-height:108px;}
+
+/* ═══════════════════════════════════════
+   ADMISSION STRIP
+═══════════════════════════════════════ */
+.admission-strip{background:linear-gradient(90deg,var(--clr-gold),var(--clr-gold-light));padding:14px 0;}
+.admission-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+.admission-strip p{font-weight:700;color:var(--clr-primary-dark);font-size:0.93rem;display:flex;align-items:center;gap:9px;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+#footer{background:var(--clr-primary-dark);color:rgba(255,255,255,0.75);padding:70px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:50px;}
+.footer-brand .nav-logo-text strong{color:#fff;}
+.footer-brand .nav-logo-text span{color:var(--clr-teal-light);}
+.footer-brand p{margin-top:14px;font-size:0.85rem;line-height:1.78;color:rgba(255,255,255,0.58);}
+.footer-socials{display:flex;gap:9px;margin-top:20px;}
+.footer-social{width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.62);transition:var(--transition);font-size:0.88rem;}
+.footer-social:hover{background:var(--clr-teal);color:#fff;transform:translateY(-2px);}
+.footer-col h4{font-family:var(--font-display);font-size:0.96rem;font-weight:700;color:#fff;margin-bottom:18px;}
+.footer-col ul{display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li a{font-size:0.83rem;color:rgba(255,255,255,0.58);transition:var(--transition);display:flex;align-items:center;gap:7px;}
+.footer-col ul li a:hover{color:var(--clr-gold-light);padding-left:4px;}
+.footer-col ul li a i{font-size:0.58rem;color:var(--clr-teal-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.09);padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:0.77rem;color:rgba(255,255,255,0.42);}
+.footer-bottom-links{display:flex;gap:18px;}
+.footer-bottom-links a{font-size:0.77rem;color:rgba(255,255,255,0.42);transition:var(--transition);}
+.footer-bottom-links a:hover{color:var(--clr-gold-light);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .dept-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-right{display:none;}
+  .campus-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .campus-img.big{grid-row:auto;}
+  #topbar{display:none;}
+  :root{--topbar-h:0px;--total-h:var(--nav-h);}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .features-grid,.events-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-visual{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .dept-grid{grid-template-columns:repeat(2,1fr);}
+  .inst-grid{flex-direction:column;align-items:center;}
+  .events-header{flex-direction:column;align-items:flex-start;}
+  .campus-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  :root{--nav-h:64px;}
+}
+@media(max-width:480px){
+  .dept-grid{grid-template-columns:1fr;}
+  .hero-btns,.cta-btns{flex-direction:column;align-items:flex-start;}
+  .cta-btns{align-items:center;}
+  .hero-stats{flex-direction:column;}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,0.14);}
+  .hero-stat:last-child{border-bottom:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOPBAR ══════════ -->
+<div id="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="topbar-item"><i class="fa-solid fa-phone"></i><span>0431-2516609</span></div>
+        <div class="topbar-item"><i class="fa-solid fa-envelope"></i><span>admissions@nc-srm.edu.in</span></div>
+        <div class="topbar-item"><i class="fa-solid fa-location-dot"></i><span>Irungalur, Tiruchirappalli, Tamil Nadu</span></div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-badge accred"><i class="fa-solid fa-shield-check"></i>&nbsp;TNNMC Approved</span>
+        <span class="topbar-badge open"><i class="fa-solid fa-circle" style="font-size:.42rem;"></i>&nbsp;Admissions Open 2026</span>
+        <div class="topbar-socials">
+          <a class="topbar-social" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="topbar-social" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="topbar-social" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a class="topbar-social" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon"><img src="./logo.png" alt=""></i></div>
+        <div class="nav-logo-text">
+          <strong>SRM Trichy</strong>
+          <span>College of Nursing</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active"><i class="fa-solid fa-house nav-ico"></i> Home</a></li>
+        <li>
+          <a href="./index.html"><i class="fa-solid fa-circle-info nav-ico"></i> About <i class="fa-solid fa-chevron-down arrow"></i></a>
+          <ul class="dropdown">
+            <li><a href="#about"><i class="fa-solid fa-flag"></i> Vision &amp; Mission</a></li>
+            <li><a href="#about"><i class="fa-solid fa-users"></i> Management Team</a></li>
+            <li><a href="#"><i class="fa-solid fa-newspaper"></i> Newsletter</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#departments"><i class="fa-solid fa-layer-group nav-ico"></i> Departments <i class="fa-solid fa-chevron-down arrow"></i></a>
+          <ul class="dropdown">
+            <li><a href="#departments"><i class="fa-solid fa-heart-pulse"></i> Department of Nursing</a></li>
+            <li><a href="#departments"><i class="fa-solid fa-baby"></i> Midwifery &amp; Obstetrics</a></li>
+            <li><a href="#departments"><i class="fa-solid fa-brain"></i> Mental Health Nursing</a></li>
+            <li><a href="#departments"><i class="fa-solid fa-house-medical-flag"></i> Community Nursing</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-people-group nav-ico"></i> Committees <i class="fa-solid fa-chevron-down arrow"></i></a>
+          <ul class="dropdown">
+            <li><a href="#"><i class="fa-solid fa-star"></i> Student Council</a></li>
+            <li><a href="#"><i class="fa-solid fa-hand-holding-heart"></i> Red Cross Unit</a></li>
+          </ul>
+        </li>
+        <li><a href="#events"><i class="fa-solid fa-calendar-days nav-ico"></i> Events</a></li>
+        <li>
+          <a href="#"><i class="fa-solid fa-graduation-cap nav-ico"></i> Courses <i class="fa-solid fa-chevron-down arrow"></i></a>
+          <ul class="dropdown">
+            <li><a href="#"><i class="fa-solid fa-book-open"></i> B.Sc Nursing</a></li>
+            <li><a href="#"><i class="fa-solid fa-book-open"></i> P.B.B.Sc Nursing</a></li>
+            <li><a href="#"><i class="fa-solid fa-book-open"></i> M.Sc Nursing</a></li>
+          </ul>
+        </li>
+        <li><a href="#campus"><i class="fa-solid fa-images nav-ico"></i> Gallery</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-phone nav-ico"></i> Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-teal" style="padding:10px 20px;font-size:0.82rem;"><i class="fa-solid fa-pen-to-square"></i> Apply Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#departments">Departments</a>
+  <a href="#events">Events</a>
+  <a href="#campus">Gallery</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" style="background:var(--clr-teal);color:#fff;margin-top:10px;text-align:center;border-radius:var(--radius-sm);">Apply Now</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Left -->
+        <div class="hero-left">
+          <div class="hero-badge"><i class="fa-solid fa-award"></i> TNNMC Approved · Estd. 2009</div>
+          <h1 class="hero-title">Caring For Life,<br><em>Shaping</em><br>Tomorrow's Nurses</h1>
+          <p class="hero-desc">Empowering in-service nurses to upgrade their knowledge, skills and compassion — responding to the ever-changing health needs of society with excellence.</p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-graduation-cap"></i> Apply for 2026</a>
+            <a href="#about" class="btn btn-outline-white"><i class="fa-solid fa-circle-play"></i> Learn More</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>500+</strong><span>Alumni</span></div>
+            <div class="hero-stat"><strong>15+</strong><span>Years</span></div>
+            <div class="hero-stat"><strong>98%</strong><span>Placement</span></div>
+            <div class="hero-stat"><strong>10+</strong><span>Depts.</span></div>
+          </div>
+        </div>
+        <!-- Right -->
+        <div class="hero-right">
+          <div class="hero-card-wrap">
+            <div class="hero-float-card fc-top">
+              <div class="hfc-fl-ico" style="color:var(--clr-teal);"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="hfc-fl-label">Accreditation</div>
+              <div class="hfc-fl-val">TNNMC Approved</div>
+            </div>
+            <div class="hero-facility-card">
+              <div class="hfc-head"><span class="hfc-head-icon"><i class="fa-solid fa-hospital-user"></i></span><h3>World-Class Facilities</h3></div>
+              <p class="hfc-sub">State-of-the-art infrastructure with simulation labs, parent hospital access, and modern classrooms for holistic nursing education.</p>
+              <div class="hfc-list">
+                <div class="hfc-item"><div class="hfc-item-icon"><i class="fa-solid fa-hospital"></i></div><div class="hfc-item-text">Parent Hospital with Clinical Exposure</div></div>
+                <div class="hfc-item"><div class="hfc-item-icon"><i class="fa-solid fa-house-medical"></i></div><div class="hfc-item-text">World-Class Residential Hostel</div></div>
+                <div class="hfc-item"><div class="hfc-item-icon"><i class="fa-solid fa-laptop-medical"></i></div><div class="hfc-item-text">High-Tech Digital Classrooms</div></div>
+                <div class="hfc-item"><div class="hfc-item-icon"><i class="fa-solid fa-flask-vial"></i></div><div class="hfc-item-text">Advanced Nursing Simulation Labs</div></div>
+              </div>
+            </div>
+            <div class="hero-float-card fc-bot">
+              <div class="hfc-fl-ico" style="color:var(--clr-gold);"><i class="fa-solid fa-star"></i></div>
+              <div class="hfc-fl-label">Green Campus</div>
+              <div class="hfc-fl-val">Eco Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fa-solid fa-circle-check"></i> Admissions Open 2026</div>
+    <div class="marquee-item"><i class="fa-solid fa-star"></i> TNNMC Approved Institution</div>
+    <div class="marquee-item"><i class="fa-solid fa-hospital"></i> Parent Hospital Training</div>
+    <div class="marquee-item"><i class="fa-solid fa-leaf"></i> Certified Green Campus</div>
+    <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> B.Sc · P.B.B.Sc · M.Sc Nursing</div>
+    <div class="marquee-item"><i class="fa-solid fa-award"></i> 98% Placement Record</div>
+    <div class="marquee-item"><i class="fa-solid fa-people-group"></i> 500+ Trained Alumni</div>
+    <div class="marquee-item"><i class="fa-solid fa-circle-check"></i> Admissions Open 2026</div>
+    <div class="marquee-item"><i class="fa-solid fa-star"></i> TNNMC Approved Institution</div>
+    <div class="marquee-item"><i class="fa-solid fa-hospital"></i> Parent Hospital Training</div>
+    <div class="marquee-item"><i class="fa-solid fa-leaf"></i> Certified Green Campus</div>
+    <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> B.Sc · P.B.B.Sc · M.Sc Nursing</div>
+    <div class="marquee-item"><i class="fa-solid fa-award"></i> 98% Placement Record</div>
+    <div class="marquee-item"><i class="fa-solid fa-people-group"></i> 500+ Trained Alumni</div>
+  </div>
+</div>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-tag"><i class="fa-solid fa-sparkles"></i> Why Choose Us</div>
+      <h2 class="section-title">Excellence in Nursing Education</h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub">We provide a world-class environment that shapes empathetic, skilled, and research-oriented nursing professionals.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-hospital-user"></i></div><div class="fc-title">Parent Hospital Access</div><p class="fc-desc">Direct clinical exposure at our affiliated parent hospital, giving students real ward experience from day one.</p><a class="fc-link" href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-bed"></i></div><div class="fc-title">World Class Hostel</div><p class="fc-desc">Safe, fully-furnished residential facilities with 24/7 security, nutritious dining, and a community-centered environment.</p><a class="fc-link" href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-chalkboard-user"></i></div><div class="fc-title">High-Tech Classrooms</div><p class="fc-desc">Smart digital classrooms with simulation labs that mirror real clinical scenarios, building student confidence before entering the field.</p><a class="fc-link" href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-flask-vial"></i></div><div class="fc-title">Research &amp; Innovation</div><p class="fc-desc">A culture of inquiry supported by dedicated research labs, faculty mentors, and national journal publication opportunities.</p><a class="fc-link" href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-leaf"></i></div><div class="fc-title">Green Campus</div><p class="fc-desc">An eco-friendly, sustainable campus that promotes wellbeing, clean energy, and environmental responsibility.</p><a class="fc-link" href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-trophy"></i></div><div class="fc-title">Placement Support</div><p class="fc-desc">Dedicated career cell with strong hospital tie-ups, resume workshops, and interview coaching — 98% placement rate.</p><a class="fc-link" href="#contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EVENTS ══════════ -->
+<section id="events">
+  <div class="container">
+    <div class="events-header">
+      <div>
+        <div class="section-tag"><i class="fa-solid fa-calendar-star"></i> Latest Events</div>
+        <h2 class="section-title">Campus Life &amp; Activities</h2>
+        <div class="divider"></div>
+      </div>
+      <a href="#" class="btn btn-primary"><i class="fa-solid fa-grid-2"></i> View All</a>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=75" alt="Youth Red Cross Day" loading="lazy"/>
+          <div class="event-img-overlay"></div>
+          <span class="event-tag-label">Events</span>
+        </div>
+        <div class="event-body">
+          <div class="event-date"><i class="fa-regular fa-calendar"></i> March 2026</div>
+          <div class="event-title">Youth Red Cross Day Celebration 2026</div>
+          <p class="event-desc">The Youth Red Cross Committee of SRM Trichy College of Nursing organized a grand celebration with community outreach activities and first-aid demonstrations.</p>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=75" alt="World Cancer Day" loading="lazy"/>
+          <div class="event-img-overlay"></div>
+          <span class="event-tag-label">Events</span>
+        </div>
+        <div class="event-body">
+          <div class="event-date"><i class="fa-regular fa-calendar"></i> February 2026</div>
+          <div class="event-title">World Cancer Day — Guest Lecture on Awareness &amp; Early Detection</div>
+          <p class="event-desc">SRM Trichy College of Nursing organized a distinguished guest lecture on cancer awareness, prevention methods, and the importance of early screening.</p>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=75" alt="Emergency Care Workshop" loading="lazy"/>
+          <div class="event-img-overlay"></div>
+          <span class="event-tag-label">Events</span>
+        </div>
+        <div class="event-body">
+          <div class="event-date"><i class="fa-regular fa-calendar"></i> January 2026</div>
+          <div class="event-title">Emergency Care Nursing Procedure Workshop</div>
+          <p class="event-desc">A hands-on workshop covering critical emergency care protocols, triage procedures, and life-saving nursing interventions for advanced students.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT / VISION — FIXED ══════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Left visual -->
+      <div class="about-visual">
+        <div class="about-vision-card">
+          <div class="avc-label"><i class="fa-solid fa-heart-pulse"></i> Our Vision</div>
+          <h3 class="avc-title">Caring. Learning. Transforming.</h3>
+          <p class="avc-text">To prepare students of our Nursing College to become empathetic and compassionate health care providers — continuously updating their skills, making our institution known for research and transforming the lives of people in our ecosystem.</p>
+          <p class="avc-text">The SRM Trichy College of Nursing has huge infrastructure facilities with adequate laboratory facilities in different nursing departments. Students utilise these laboratories for simulations and gain confidence before entering clinical areas.</p>
+        </div>
+        <div class="about-stats-card">
+          <div class="asc-row">
+            <div class="asc-ico purple"><i class="fa-solid fa-user-nurse"></i></div>
+            <div class="asc-text"><strong>500+</strong><span>Trained Nurses</span></div>
+          </div>
+          <div class="asc-row">
+            <div class="asc-ico teal"><i class="fa-solid fa-hospital"></i></div>
+            <div class="asc-text"><strong>1 Parent</strong><span>Hospital</span></div>
+          </div>
+          <div class="asc-row">
+            <div class="asc-ico gold"><i class="fa-solid fa-star"></i></div>
+            <div class="asc-text"><strong>Top Rated</strong><span>Tamil Nadu</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right content -->
+      <div class="about-content">
+        <div class="section-tag"><i class="fa-solid fa-circle-info"></i> About Us</div>
+        <h2 class="section-title">Welcome to SRM Trichy College of Nursing</h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:28px;">A premier institution dedicated to shaping compassionate, skilled, and research-oriented nursing professionals who respond to the evolving health needs of society.</p>
+        <div class="about-pillars">
+          <div class="about-pillar reveal">
+            <div class="ap-icon"><i class="fa-solid fa-microscope"></i></div>
+            <div class="ap-body"><strong>Research-Driven Curriculum</strong><span>Our programmes integrate evidence-based practice, fostering critical thinking and innovation in every student's nursing journey.</span></div>
+          </div>
+          <div class="about-pillar reveal">
+            <div class="ap-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+            <div class="ap-body"><strong>Community-Centred Care</strong><span>Regular community health camps, outreach programmes, and rural health initiatives build a strong sense of social responsibility.</span></div>
+          </div>
+          <div class="about-pillar reveal">
+            <div class="ap-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="ap-body"><strong>National &amp; International Exposure</strong><span>Students participate in conferences, seminars, and exchange programmes that broaden clinical and academic horizons.</span></div>
+          </div>
+        </div>
+        <div class="about-btns">
+          <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-graduation-cap"></i> Apply Now</a>
+          <a href="#contact" class="btn btn-teal"><i class="fa-solid fa-phone"></i> Enquire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPARTMENTS ══════════ -->
+<section id="departments">
+  <div class="container">
+    <div class="dept-header">
+      <div class="section-tag"><i class="fa-solid fa-layer-group"></i> Academics</div>
+      <h2 class="section-title">Our Departments</h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub" style="margin:0 auto;">Specialized departments with expert faculty and cutting-edge facilities across all major nursing disciplines.</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="dept-name">Department of Nursing</div><div class="dept-count">Core Programme</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-baby"></i></div><div class="dept-name">Midwifery &amp; Obstetrics</div><div class="dept-count">Specialization</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-brain"></i></div><div class="dept-name">Mental Health Nursing</div><div class="dept-count">Specialization</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-house-medical-flag"></i></div><div class="dept-name">Community Nursing</div><div class="dept-count">Specialization</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-child-reaching"></i></div><div class="dept-name">Paediatric Nursing</div><div class="dept-count">Specialization</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-syringe"></i></div><div class="dept-name">Medical-Surgical Nursing</div><div class="dept-count">Core Discipline</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="dept-name">Nursing Education</div><div class="dept-count">M.Sc Programme</div></div>
+      <div class="dept-card reveal"><div class="dept-icon"><i class="fa-solid fa-user-tie"></i></div><div class="dept-name">Nursing Administration</div><div class="dept-count">Leadership Track</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAMPUS LIFE ══════════ -->
+<section id="campus">
+  <div class="container">
+    <div class="campus-header">
+      <div class="section-tag"><i class="fa-solid fa-images"></i> Gallery</div>
+      <h2 class="section-title">Life on Campus</h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub" style="margin:0 auto;">Vibrant campus life — from clinical labs to cultural events, our students thrive in every dimension.</p>
+    </div>
+    <div class="campus-grid">
+      <div class="campus-img big reveal">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="Parent Hospital"/>
+        <div class="campus-img-overlay"><div class="campus-img-label"><i class="fa-solid fa-hospital"></i> Parent Hospital</div></div>
+      </div>
+      <div class="campus-img reveal">
+        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=500&q=75" alt="Nursing Lab"/>
+        <div class="campus-img-overlay"><div class="campus-img-label"><i class="fa-solid fa-flask-vial"></i> Simulation Lab</div></div>
+      </div>
+      <div class="campus-img reveal">
+        <img src="https://media.istockphoto.com/id/1167849809/photo/senior-female-lecturer-assists-medical-students-during-class.jpg?s=612x612&w=0&k=20&c=EY9mNJL3Yw-LcEUc1ONaFvGrlnjsZWz1co35qI71BcA=" alt="Classroom"/>
+        <div class="campus-img-overlay"><div class="campus-img-label"><i class="fa-solid fa-chalkboard"></i> Hi-Tech Classroom</div></div>
+      </div>
+      <div class="campus-img reveal">
+        <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?w=500&q=75" alt="Hostel"/>
+        <div class="campus-img-overlay"><div class="campus-img-label"><i class="fa-solid fa-bed"></i> World Class Hostel</div></div>
+      </div>
+      <div class="campus-img reveal">
+        <img src="https://nursing.uworld.com/wp-content/uploads/2023/12/NUR_Blog_Surviving-Clinicals_Photo-1024x536.webp" alt="Student Activities"/>
+        <div class="campus-img-overlay"><div class="campus-img-label"><i class="fa-solid fa-star"></i> Student Events</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Listen. Learn. Lead.<br>For Admissions 2026.</h2>
+      <p>Take the first step toward a rewarding nursing career. Join SRM Trichy College of Nursing and transform lives — including your own.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-pen-to-square"></i> Apply Now</a>
+        <a href="#contact" class="btn btn-outline-white"><i class="fa-solid fa-message"></i> Enquire Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INSTITUTIONS ══════════ -->
+<section id="institutions">
+  <div class="container">
+    <div class="inst-header">
+      <div class="section-tag"><i class="fa-solid fa-building-columns"></i> Our Institutions</div>
+      <h2 class="section-title">Part of a Larger Legacy</h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div class="inst-grid">
+      <div class="inst-card reveal"><div class="inst-ico"><i class="fa-solid fa-stethoscope"></i></div><div><div class="inst-name">SRM Trichy</div><div class="inst-sub">College of Nursing</div></div></div>
+      <div class="inst-card reveal"><div class="inst-ico"><i class="fa-solid fa-hospital"></i></div><div><div class="inst-name">Easwari</div><div class="inst-sub">Nursing College</div></div></div>
+      <div class="inst-card reveal"><div class="inst-ico"><i class="fa-solid fa-user-nurse"></i></div><div><div class="inst-name">SRM TRP</div><div class="inst-sub">Nursing College</div></div></div>
+      <div class="inst-card reveal"><div class="inst-ico"><i class="fa-solid fa-cross"></i></div><div><div class="inst-name">INA</div><div class="inst-sub">Nursing Academy</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag"><i class="fa-solid fa-phone-volume"></i> Get In Touch</div>
+        <h2 class="section-title">We'd Love to Hear From You</h2>
+        <div class="divider"></div>
+        <p>Whether you're a prospective student, parent, or healthcare professional, our admissions team is ready to guide you through every step.</p>
+        <div class="contact-items">
+          <div class="contact-item reveal"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="ci-body"><strong>Campus Address</strong><span>SRM Trichy College of Nursing, Irungalur Village, Mannachanallur Taluk, Near T.M. Nallur, Tiruchirappalli, Tamil Nadu 621 105</span></div></div>
+          <div class="contact-item reveal"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div class="ci-body"><strong>College Phone</strong><span>0431-2516609</span></div></div>
+          <div class="contact-item reveal"><div class="ci-icon"><i class="fa-solid fa-envelope"></i></div><div class="ci-body"><strong>Email</strong><span>admissions@nc-srm.edu.in</span></div></div>
+          <div class="contact-item reveal"><div class="ci-icon"><i class="fa-solid fa-building"></i></div><div class="ci-body"><strong>Principal's Office</strong><span>04313-XXXXXXX / 9XXXXXXXXX</span></div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3><i class="fa-solid fa-paper-plane"></i> Admission Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group"><label><i class="fa-solid fa-user"></i> Full Name</label><input type="text" placeholder="Your full name"/></div>
+          <div class="form-group"><label><i class="fa-solid fa-phone"></i> Phone</label><input type="tel" placeholder="+91 XXXXXXXXXX"/></div>
+        </div>
+        <div class="form-group"><label><i class="fa-solid fa-envelope"></i> Email Address</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label><i class="fa-solid fa-graduation-cap"></i> Course Interested In</label><select><option value="">Select a Programme</option><option>B.Sc Nursing</option><option>P.B.B.Sc Nursing</option><option>M.Sc Nursing</option><option>Diploma in Nursing</option></select></div>
+        <div class="form-group"><label><i class="fa-solid fa-message"></i> Message</label><textarea placeholder="Tell us about yourself or your query..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSubmit(this)">
+          <i class="fa-solid fa-paper-plane"></i> Send Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ADMISSION STRIP ══════════ -->
+<div class="admission-strip">
+  <div class="container">
+    <div class="admission-strip-inner">
+      <p><i class="fa-solid fa-bell"></i> Admissions Open for 2026 — Limited Seats Available! · TNNMC Approved · Green Campus Certified</p>
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Apply Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <div class="nav-logo-text"><strong>SRM Trichy</strong><span>College of Nursing</span></div>
+        </div>
+        <p>To prepare students of our Nursing College to become empathetic and compassionate health care providers and transform the lives of people in our ecosystem.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="footer-social" href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a class="footer-social" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="footer-social" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="footer-social" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> Departments</a></li>
+          <li><a href="#events"><i class="fa-solid fa-chevron-right"></i> Events</a></li>
+          <li><a href="#campus"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+          <li><a href="#contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Nursing Depts.</h4>
+        <ul>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> Department of Nursing</a></li>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> Midwifery &amp; Obstetrics</a></li>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> Community Nursing</a></li>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> B.Sc Nursing</a></li>
+          <li><a href="#departments"><i class="fa-solid fa-chevron-right"></i> Recruitment &amp; Admissions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-location-dot"></i> Irungalur, Tiruchirappalli, TN</a></li>
+          <li><a href="tel:04312516609"><i class="fa-solid fa-phone"></i> 0431-2516609</a></li>
+          <li><a href="#"><i class="fa-solid fa-envelope"></i> admissions@nc-srm.edu.in</a></li>
+          <li><a href="#"><i class="fa-brands fa-facebook-f"></i> Facebook Page</a></li>
+          <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SRM Trichy College of Nursing. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Navbar scroll */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* Hamburger */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  const s = hamburger.querySelectorAll('span');
+  if (open) {
+    s[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+    s[1].style.opacity = '0';
+    s[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+  } else {
+    s[0].style.transform = s[2].style.transform = '';
+    s[1].style.opacity = '1';
+  }
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    const s = hamburger.querySelectorAll('span');
+    s[0].style.transform = s[2].style.transform = '';
+    s[1].style.opacity = '1';
+  });
+});
+
+/* Active nav */
+const sects = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links>li>a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sects.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+  navAs.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+}, { passive: true });
+
+/* Scroll reveal */
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }});
+}, { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* Form */
+function handleSubmit(btn) {
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Enquiry Sent Successfully!';
+  btn.style.background = 'var(--clr-teal)';
+  btn.disabled = true;
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; }, 3500);
+}
+</script>
+</body>
+</html>
